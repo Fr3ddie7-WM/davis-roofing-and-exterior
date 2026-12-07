@@ -205,3 +205,21 @@
   to = "/thank-you-inspection.html"
   status = 301
   force = true
+
+# Booking step 2 (after the contact form): "Would you like to book?" + calendar. Not for search.
+[[redirects]]
+  from = "/book-inspection"
+  to = "/book-inspection.html"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/book-inspection/"
+  to = "/book-inspection.html"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/book-inspection*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
