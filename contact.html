@@ -856,7 +856,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="crumb" style="margin-bottom:18px"><a href="/">Home</a> &nbsp;/&nbsp; Contact</p>
         <span class="eyebrow">Free estimate</span>
         <h1 style="font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;margin-bottom:20px">Book your free<br>inspection.</h1>
-        <p class="lead" style="max-width:38ch;margin-bottom:36px">Pick a time that works for you, then answer a couple quick questions — and we'll show up ready.</p>
+        <p class="lead" style="max-width:38ch;margin-bottom:36px">Answer a few quick questions, then pick a time that works for you — and we'll show up ready.</p>
         <ul class="contact-list">
           <li><span class="k">Call or text</span><b><a href="tel:+15405345380">(540) 534-5380</a></b></li>
           <li><span class="k">Email</span><b style="font-size:1rem"><a href="mailto:info@davisroofingandexteriors.com">info@davisroofingandexteriors.com</a></b></li>
@@ -870,14 +870,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- RIGHT: calendar + form -->
       <div class="rv d1">
 
-        <!-- CALENDAR BOOKING -->
-        <div id="contactStepCal">
-          <style>#dre-cal-iframe{min-height:750px!important;width:100%!important;border:none!important;display:block!important}
-/* Mobile: enlarge tap area of small text links without changing their look */
-@media (pointer:coarse){.txtlink,.topbar a{position:relative}.txtlink::after,.topbar a::after{content:"";position:absolute;inset:-12px -8px}}
-</style>
-          <div style="border-radius:var(--radius);background:#fff;margin-bottom:20px;min-height:750px">
-            <iframe src="https://api.leadconnectorhq.com/widget/booking/xbVuXUfpUOx77Hf9qZfu" allow="payment" id="xbVuXUfpUOx77Hf9qZfu_1796675768499" scrolling="no" title="Book a free estimate appointment" style="min-height:750px;width:100%;border:none;display:block"></iframe>
+        <!-- STEP 1: GHL FORM (on submit it goes to /book-inspection, the calendar) -->
+        <div id="contactStepForm">
+          <div style="border-radius:var(--radius);background:#fff;margin-bottom:20px;min-height:600px">
+            <!-- FORM EMBED GOES HERE -->
+            <p style="margin:0;padding:48px 28px;color:#555;text-align:center">[Form placeholder — waiting for the GHL form embed]</p>
           </div>
           <script src="https://link.msgsndr.com/js/form_embed.js" type="text/javascript"></script>
         </div>
@@ -1145,14 +1142,14 @@ window.addEventListener('message', function (e) {
       window.location.href = '/thank-you-booking';
       return;
     }
-    /* Form submission (backup, if a form embed is added later) */
+    /* Form submitted (step 1) -> calendar (step 2). Backup for the form's own on-submit redirect in GHL. */
     if (
       d.type === 'form_submitted' ||
       d.type === 'FORM_SUBMITTED' ||
       d.event === 'form_submitted' ||
       d.event === 'formSubmitted'
     ) {
-      window.location.href = '/thank-you';
+      window.location.href = '/book-inspection' + window.location.search;
     }
   } catch (err) {}
 });
