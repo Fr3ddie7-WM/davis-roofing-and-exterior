@@ -30,7 +30,7 @@ fbq('track', 'PageView');
 src="https://www.facebook.com/tr?id=1127334123443625&amp;ev=PageView&amp;noscript=1"/></noscript>
 <!-- End Meta Pixel Code -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pick Your Inspection Time | Davis Roofing &amp; Exteriors</title>
+<title>Book Your Inspection | Davis Roofing &amp; Exteriors</title>
 <meta name="description" content="Request a free, no-obligation roofing, siding, window or gutter estimate from Davis Roofing & Exteriors. Call (540) 534-5380 or book an inspection online.">
 <meta name="theme-color" content="#1A2332">
 <meta name="robots" content="noindex">
@@ -855,9 +855,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- LEFT: heading + contact info -->
       <div class="rv" style="position:sticky;top:100px;align-self:start">
         <p class="crumb" style="margin-bottom:18px"><a href="/">Home</a> &nbsp;/&nbsp; <a href="/contact.html">Contact</a> &nbsp;/&nbsp; Book</p>
-        <span class="eyebrow">Step 2 of 2</span>
-        <h1 style="font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;margin-bottom:20px">Pick a time for<br>your inspection.</h1>
-        <p class="lead" style="max-width:38ch;margin-bottom:36px">Thanks — we have your details. Choose the day and time that works best and we'll show up ready.</p>
+        <span class="eyebrow">Thanks — we got your info</span>
+        <h1 style="font-size:clamp(2rem,4vw,3.2rem);line-height:1.08;margin-bottom:20px">Want to book your<br>free inspection?</h1>
+        <p class="lead" style="max-width:38ch;margin-bottom:36px">The Davis Roofing team will reach out shortly. If you'd like, you can pick a time for your free inspection right now.</p>
         <ul class="contact-list">
           <li><span class="k">Call or text</span><b><a href="tel:+15405345380">(540) 534-5380</a></b></li>
           <li><span class="k">Email</span><b style="font-size:1rem"><a href="mailto:info@davisroofingandexteriors.com">info@davisroofingandexteriors.com</a></b></li>
@@ -871,12 +871,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <!-- RIGHT: calendar + form -->
       <div class="rv d1">
 
-        <!-- CALENDAR BOOKING -->
-        <div id="contactStepCal">
-          <style>#dre-cal-iframe{min-height:750px!important;width:100%!important;border:none!important;display:block!important}
+<style>#dre-cal-iframe{min-height:750px!important;width:100%!important;border:none!important;display:block!important}
+#contactStepCal[hidden]{display:none}
+#contactStepCal{scroll-margin-top:110px}
+.book-ask{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:clamp(28px,4vw,44px)}
+.book-ask h2{font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.15;margin-bottom:12px}
+.book-ask p{color:rgba(255,255,255,.75);margin-bottom:26px}
+.book-ask .btn-row{display:flex;flex-wrap:wrap;gap:12px}
+#bookAsk[hidden]{display:none}
 /* Mobile: enlarge tap area of small text links without changing their look */
 @media (pointer:coarse){.txtlink,.topbar a{position:relative}.txtlink::after,.topbar a::after{content:"";position:absolute;inset:-12px -8px}}
 </style>
+        <!-- QUESTION: book now? -->
+        <div id="bookAsk" class="book-ask">
+          <h2>Would you like to book a time for your free inspection?</h2>
+          <p>It takes about a minute. Pick any open day and time that works for you.</p>
+          <div class="btn-row">
+            <button type="button" class="btn" id="bookYes"><span>Yes, pick a time</span></button>
+            <a class="btn ghost" href="/thank-you" id="bookNo"><span>No thanks</span></a>
+          </div>
+        </div>
+
+        <!-- CALENDAR BOOKING (shown after "Yes") -->
+        <div id="contactStepCal" hidden>
           <div style="border-radius:var(--radius);background:#fff;margin-bottom:20px;min-height:750px">
             <iframe src="https://api.leadconnectorhq.com/widget/booking/xbVuXUfpUOx77Hf9qZfu" allow="payment" id="xbVuXUfpUOx77Hf9qZfu_1796675768499" scrolling="no" title="Book a free estimate appointment" style="min-height:750px;width:100%;border:none;display:block"></iframe>
           </div>
@@ -1130,6 +1147,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script>
+/* "Yes" reveals the calendar */
+document.getElementById('bookYes').addEventListener('click', function () {
+  document.getElementById('bookAsk').hidden = true;
+  var cal = document.getElementById('contactStepCal');
+  cal.hidden = false;
+  cal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 /* GHL embed postMessage — redirect on booking/form completion */
 window.addEventListener('message', function (e) {
   if (!e.data) return;
